@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Бесплатный комбайн автора + Видеофабрика за $5 (490 ₽)</title>
+  <meta name="description" content="Бесплатные инструменты для YouTube и Telegram (чистильщик ИИ-меток, проверка безопасных зон обложки 16:9/9:16, генератор 3 хуков) и универсальная Видеофабрика в Antigravity за $5." />
+  <style>
+    :root {
+      color-scheme: dark light;
+      --bg: #05070c;
+      --surface: #0b1018;
+      --surface-2: #121926;
+      --border: rgba(255, 255, 255, 0.12);
+      --border-strong: rgba(255, 255, 255, 0.24);
+      --text: #f4f6fb;
+      --muted: #98a4b8;
+      --accent: #f97316;
+      --accent-soft: rgba(249, 115, 22, 0.16);
+      --cyan: #22d3ee;
+      --cyan-soft: rgba(34, 211, 238, 0.15);
+      --green: #34d399;
+      --red: #f87171;
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+      --radius: 16px;
+      --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface-2: #eef2f7;
+      --border: rgba(15, 23, 42, 0.12);
+      --border-strong: rgba(15, 23, 42, 0.24);
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #ea580c;
+      --accent-soft: rgba(234, 88, 12, 0.12);
+      --cyan: #0284c7;
+      --cyan-soft: rgba(2, 132, 199, 0.12);
+      --green: #059669;
+      --red: #dc2626;
+      --shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+    }
+    @media (prefers-color-scheme: light) {
+      :root:not([data-theme="dark"]) {
+        --bg: #f4f6fa;
+        --surface: #ffffff;
+        --surface-2: #eef2f7;
+        --border: rgba(15, 23, 42, 0.12);
+        --border-strong: rgba(15, 23, 42, 0.24);
+        --text: #0f172a;
+        --muted: #475569;
+        --accent: #ea580c;
+        --accent-soft: rgba(234, 88, 12, 0.12);
+        --cyan: #0284c7;
+        --cyan-soft: rgba(2, 132, 199, 0.12);
+        --green: #059669;
+        --red: #dc2626;
+        --shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html {
+      font-family: var(--font);
+      background:
+        radial-gradient(circle at 15% 8%, var(--accent-soft), transparent 40%),
+        radial-gradient(circle at 85% 18%, var(--cyan-soft), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      scroll-behavior: smooth;
+    }
+    body { margin: 0; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 1.25rem 1.25rem 4rem; }
+
+    /* Top bar */
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+      padding: 0.75rem 0 1.4rem;
+    }
+    .logo { display: inline-flex; align-items: center; gap: 0.65rem; font-weight: 800; font-size: 1.05rem; text-decoration: none; color: var(--text); }
+    .logo-badge {
+      padding: 0.28rem 0.6rem; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--cyan));
+      color: #fff; font-weight: 900; font-size: 0.85rem;
+    }
+    .top-actions { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+      padding: 0.62rem 1.05rem; border-radius: 11px; border: 1px solid var(--border-strong);
+      background: var(--surface-2); color: var(--text); font: inherit; font-weight: 700; font-size: 0.92rem;
+      text-decoration: none; cursor: pointer; transition: transform 0.14s ease, border-color 0.14s ease, filter 0.14s ease;
+    }
+    .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn.primary:hover { filter: brightness(1.08); }
+    .btn.cyan { background: var(--cyan-soft); border-color: var(--cyan); color: var(--cyan); }
+    .btn.sm { padding: 0.45rem 0.8rem; font-size: 0.84rem; border-radius: 9px; }
+    .btn.xl { padding: 0.92rem 1.5rem; font-size: 1.05rem; border-radius: 14px; }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.25rem 0.7rem; border-radius: 999px; font-size: 0.8rem; font-weight: 800;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+    }
+    .pill.accent { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .pill.cyan { background: var(--cyan-soft); border-color: var(--cyan); color: var(--cyan); }
+    .pill.green { background: rgba(52, 211, 153, 0.14); border-color: var(--green); color: var(--green); }
+
+    /* Hero */
+    .hero { text-align: center; padding: 0.5rem 0 1.8rem; }
+    .hero h1 { font-size: clamp(1.75rem, 3.8vw, 2.75rem); line-height: 1.12; margin: 0.8rem auto 0.65rem; max-width: 820px; font-weight: 900; }
+    .hero p { margin: 0 auto; max-width: 700px; color: var(--muted); font-size: 1.05rem; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      box-shadow: var(--shadow); padding: 1.25rem;
+    }
+    .stack { display: flex; flex-direction: column; gap: 0.85rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 0.9rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.9rem; }
+    .row { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+    .muted { color: var(--muted); }
+    .small { font-size: 0.88rem; }
+
+    label { font-weight: 700; font-size: 0.9rem; display: block; margin-bottom: 0.3rem; }
+    input[type="text"], textarea, select {
+      width: 100%; padding: 0.68rem 0.85rem; border-radius: 10px;
+      border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text);
+      font: inherit;
+    }
+    textarea { resize: vertical; }
+
+    /* Accessible single-row scrollable Tabs (Modern Web Guidance) */
+    .tabs-shell { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+    .tablist {
+      display: flex; overflow-x: auto; gap: 0.25rem;
+      padding: 0.5rem 0.85rem 0;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+      scroll-snap-type: inline proximity;
+      scrollbar-width: none;
+    }
+    .tablist::-webkit-scrollbar { display: none; }
+    .tablist [role="tab"] {
+      position: relative; flex: none; scroll-snap-align: start;
+      border: 0; background: transparent; color: var(--muted);
+      padding: 0.72rem 1rem 0.82rem; font: inherit; font-weight: 700; font-size: 0.95rem;
+      cursor: pointer; white-space: nowrap;
+    }
+    .tablist [role="tab"]:hover { color: var(--text); }
+    .tablist [role="tab"][aria-selected="true"] {
+      color: var(--accent);
+    }
+    .tablist [role="tab"][aria-selected="true"]::after {
+      content: ""; position: absolute; inset: auto 0 0;
+      border-block-end: 3px solid var(--accent);
+    }
+    /* Padding lives on inner child (.panel-box), never on [role="tabpanel"] itself (for hidden="until-found") */
+    .panel-box { padding: 1.25rem; }
+
+    /* Cover safe-zone preview canvas */
+    .cover-stage {
+      position: relative; width: 100%; max-width: 760px; margin: 0.5rem auto 0;
+      border-radius: 12px; overflow: hidden; border: 1px solid var(--border-strong);
+      background: #090d16; aspect-ratio: 16 / 9;
+    }
+    .cover-stage.is-vertical { max-width: 340px; aspect-ratio: 9 / 16; }
+    .cover-stage canvas { width: 100%; height: 100%; display: block; object-fit: contain; }
+    .zone-overlay { position: absolute; inset: 0; pointer-events: none; font-size: 0.74rem; font-weight: 800; }
+    .zone-box { position: absolute; border: 2px dashed; display: flex; align-items: center; justify-content: center; text-align: center; padding: 4px; }
+    .zone-danger { border-color: rgba(248, 113, 113, 0.9); background: rgba(239, 68, 68, 0.24); color: #fee2e2; }
+    .zone-safe { border-color: rgba(52, 211, 153, 0.92); background: rgba(16, 185, 129, 0.12); color: #d1fae5; }
+    .yt-timer-badge {
+      position: absolute; right: 2.2%; bottom: 4%;
+      padding: 2px 7px; border-radius: 5px; background: rgba(0, 0, 0, 0.88); color: #fff;
+      font-size: 0.82rem; font-weight: 800; border: 1px solid rgba(248, 113, 113, 0.85);
+    }
+
+    /* Divider & Offer Section */
+    .section { margin-top: 3rem; }
+    .section-head { text-align: center; max-width: 780px; margin: 0 auto 1.5rem; }
+    .section-head h2 { font-size: clamp(1.45rem, 3vw, 2.15rem); line-height: 1.18; margin: 0.5rem 0; font-weight: 900; }
+    .step-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1.1rem; display: flex; flex-direction: column; gap: 0.45rem;
+    }
+    .step-num { font-size: 0.78rem; font-weight: 900; color: var(--cyan); text-transform: uppercase; letter-spacing: 0.06em; }
+    .step-card h3 { margin: 0; font-size: 1.05rem; }
+
+    .compare-table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
+    .compare-table th, .compare-table td { padding: 0.72rem 0.85rem; border-bottom: 1px solid var(--border); text-align: left; }
+    .compare-table th { color: var(--muted); font-size: 0.82rem; text-transform: uppercase; }
+
+    /* Native <details> FAQ Accordion (Modern Web Guidance) */
+    .accordion { display: flex; flex-direction: column; gap: 0.65rem; }
+    .accordion details {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+    }
+    .accordion summary {
+      list-style: none; display: flex; align-items: center; gap: 0.65rem;
+      padding: 1rem 1.15rem; font-weight: 800; font-size: 1rem; cursor: pointer;
+    }
+    .accordion summary::-webkit-details-marker { display: none; }
+    .accordion summary::before {
+      content: ""; inline-size: 0.65em; block-size: 0.65em; flex-shrink: 0;
+      border-inline-end: 2.5px solid var(--accent); border-block-end: 2.5px solid var(--accent);
+      transform: rotate(-45deg); transition: transform 0.2s ease;
+    }
+    .accordion details[open] > summary::before { transform: rotate(45deg); }
+    .accordion details::details-content {
+      interpolate-size: allow-keywords; overflow: clip; contain: layout;
+    }
+    .accordion details:not([open])::details-content { block-size: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      .accordion details::details-content {
+        transition: block-size 0.28s ease-in-out, content-visibility 0.28s ease-in-out;
+        transition-behavior: allow-discrete;
+      }
+    }
+    .faq-body { padding: 0 1.15rem 1.05rem 2.35rem; color: var(--muted); font-size: 0.95rem; }
+
+    /* Final CTA */
+    .cta-box {
+      margin-top: 2.2rem; padding: 2rem 1.4rem; text-align: center; border-radius: 20px;
+      border: 2px solid var(--accent);
+      background: linear-gradient(135deg, var(--accent-soft), var(--surface) 55%, var(--cyan-soft));
+      box-shadow: var(--shadow);
+    }
+    .cta-box h2 { margin: 0.5rem 0; font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 900; }
+    .hook-card { padding: 0.85rem; border-radius: 12px; background: var(--surface-2); border-left: 4px solid var(--accent); }
+    .hook-card strong { display: block; color: var(--cyan); font-size: 0.8rem; margin-bottom: 0.2rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <a class="logo" href="#top" id="top">
+        <span class="logo-badge">VF</span>
+        <span id="hdr-brand">Бесплатный комбайн автора</span>
+      </a>
+      <div class="top-actions">
+        <a class="btn sm" href="#factory-offer">Видеофабрика за $5 ↓</a>
+        <button type="button" class="btn sm" id="btn-theme-toggle" aria-label="Переключить светлую или тёмную тему">🌓 Тема</button>
+      </div>
+    </header>
+
+    <!-- ВЕРХНИЙ ЭКРАН: 100% БЕСПЛАТНЫЙ КОМБАЙН АВТОРА БЕЗ РЕГИСТРАЦИИ -->
+    <section class="hero">
+      <span class="pill green">✓ Работает прямо в браузере · 100% бесплатно и без регистрации</span>
+      <h1>Бесплатные инструменты автора для YouTube, Shorts и Telegram</h1>
+      <p>Удалите скрытые метки нейросетей из текста, проверьте обложку на перекрытие таймером 4:28 и интерфейсом Shorts, и сгенерируйте 3 убойных хука за 10 секунд.</p>
+    </section>
+
+    <section class="tabs-shell" aria-label="Бесплатные инструменты автора">
+      <div class="tablist" role="tablist" focusgroup="tablist nomemory" id="free-tablist" aria-label="Инструменты">
+        <button type="button" role="tab" id="tab-cleaner" aria-selected="true" focusgroupstart>🧹 Чистильщик ИИ-меток</button>
+        <button type="button" role="tab" id="tab-zones" aria-selected="false">🖼️ Проверка зон обложки (16:9 / 9:16)</button>
+        <button type="button" role="tab" id="tab-hooks" aria-selected="false">⚡ Генератор 3 хуков + Промпт</button>
+      </div>
+
+      <!-- TAB 1: CLEANER -->
+      <div role="tabpanel" aria-labelledby="tab-cleaner" id="panel-cleaner" tabindex="0">
+        <div class="panel-box stack">
+          <div class="row" style="justify-content:space-between">
+            <span class="small muted">Находит и вырезает невидимые zero-width символы, Bidi-маркеры, мягкие переносы и лишние неразрывные пробелы, которые портят тексты из ИИ.</span>
+            <button type="button" class="btn sm" id="btn-demo-dirty">Вставить пример с метками</button>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label for="clean-in">1. Вставьте текст сюда</label>
+              <textarea id="clean-in" rows="6" placeholder="Вставьте текст из ChatGPT, Claude или Gemini…"></textarea>
+            </div>
+            <div>
+              <label for="clean-out">2. Чистый текст без скрытых меток</label>
+              <textarea id="clean-out" rows="6" readonly placeholder="Здесь появится очищенный результат…"></textarea>
+            </div>
+          </div>
+          <div class="row" style="justify-content:space-between">
+            <span class="pill cyan" id="clean-stats">Найдено и удалено скрытых меток: 0</span>
+            <div class="row">
+              <button type="button" class="btn primary" id="btn-clean-run">🧹 Очистить и скопировать</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: COVER SAFE ZONES -->
+      <div role="tabpanel" aria-labelledby="tab-zones" id="panel-zones" hidden="until-found">
+        <div class="panel-box stack">
+          <div class="row" style="justify-content:space-between">
+            <div class="row">
+              <label class="btn sm primary" for="cov-file" style="margin:0">📂 Загрузить обложку (PNG/JPG)</label>
+              <input type="file" id="cov-file" accept="image/*" hidden />
+              <button type="button" class="btn sm" id="btn-cov-demo">🎨 Демо-обложка</button>
+            </div>
+            <div class="row">
+              <button type="button" class="btn sm cyan" id="btn-ratio-16" aria-pressed="true">YouTube 16:9 (1280×720)</button>
+              <button type="button" class="btn sm" id="btn-ratio-9" aria-pressed="false">Shorts / Reels 9:16</button>
+            </div>
+          </div>
+
+          <div class="cover-stage" id="cover-stage">
+            <canvas id="cov-canvas" width="1280" height="720"></canvas>
+            <div class="zone-overlay" id="zone-overlay-16">
+              <div class="zone-box zone-safe" style="left:4%;top:8%;width:54%;height:82%">
+                <span>✅ Безопасная зона текста (левая/верхняя треть)</span>
+              </div>
+              <div class="zone-box zone-danger" style="right:2%;bottom:3%;width:16%;height:14%">
+                <span>⛔ Перекрыто таймером</span>
+              </div>
+              <span class="yt-timer-badge">4:28</span>
+            </div>
+            <div class="zone-overlay" id="zone-overlay-9" hidden>
+              <div class="zone-box zone-danger" style="left:0;top:0;width:100%;height:12%">⛔ Верх интерфейса (12%)</div>
+              <div class="zone-box zone-safe" style="left:6%;top:18%;width:76%;height:50%">✅ Центр: лицо и текст (18%–68%)</div>
+              <div class="zone-box zone-danger" style="right:0;top:40%;width:16%;height:35%">⛔ Лайк / Комм (15%)</div>
+              <div class="zone-box zone-danger" style="left:0;bottom:0;width:100%;height:25%">⛔ Описание и канал (25%)</div>
+            </div>
+          </div>
+          <p class="small muted" style="text-align:center;margin:0" id="cov-hint">Красным отмечены зоны, которые перекрывает интерфейс YouTube (таймер 4:28 или кнопки Shorts). Держите текст и глаза в зелёной зоне.</p>
+        </div>
+      </div>
+
+      <!-- TAB 3: HOOK GENERATOR & PROMPT -->
+      <div role="tabpanel" aria-labelledby="tab-hooks" id="panel-hooks" hidden="until-found">
+        <div class="panel-box stack">
+          <div class="grid-2">
+            <div>
+              <label for="hk-topic">О чём ваш ролик?</label>
+              <input type="text" id="hk-topic" placeholder="Например: как убрать паузы в видео за 2 минуты" value="как монтировать ролики в 10 раз быстрее" />
+            </div>
+            <div>
+              <label for="hk-pain">Главная боль или цифра зрителя</label>
+              <input type="text" id="hk-pain" placeholder="Например: тратят 8 часов на рутину / 5000 ₽ монтажёру" value="теряют 8 часов после съёмки на рутину" />
+            </div>
+          </div>
+          <div class="row">
+            <button type="button" class="btn primary" id="btn-gen-hooks">⚡ Сгенерировать 3 хука + Промпт</button>
+            <button type="button" class="btn sm" id="btn-copy-prompt">📋 Скопировать системный промпт очистки речи</button>
+          </div>
+          <div class="stack" id="hk-results"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- НИЖНИЙ ЭКРАН: НАТИВНЫЙ ПЕРЕХОД К ВИДЕОФАБРИКЕ ЗА $5 -->
+    <section class="section" id="factory-offer">
+      <div class="section-head">
+        <span class="pill accent">🎬 Готовая система производства видео</span>
+        <h2>Хочешь делать такие же ролики в 10 раз быстрее? Сними себя на видео — остальное соберёт Видеофабрика</h2>
+        <p class="muted">Ты просто снял себя на камеру или телефон по суфлёру — связка <strong>Antigravity + Gemini + Фабрика</strong> вырежет паузы, нарисует экраны, плашки и обложку на лету, отрендерит видео и раскидает посты в 13 соцсетей.</p>
+      </div>
+
+      <div class="grid-4">
+        <article class="step-card">
+          <span class="step-num">Шаг 1 · До → После</span>
+          <h3>Радар идей (с VidIQ или 0 ₽)</h3>
+          <p class="small muted">Встроенный Radar-AI 2.0 с 10 базами ниш считает Outlier Score и VPH бесплатно, а также принимает CSV и скрины из VidIQ в 1 клик.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-num">Шаг 2 · Суфлёр и речь</span>
+          <h3>Автовырезка пауз (-16 LUFS)</h3>
+          <p class="small muted">ИИ-Продюсер даёт готовый текст для суфлёра, а конвейер за секунды вырезает тишину, оговорки и накладывает автоприглушение музыки.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-num">Шаг 3 · Магия на лету</span>
+          <h3>Экраны, плашки и обложка</h3>
+          <p class="small muted">Параметрические конструкторы в цветах вашего канала генерят экраны 1080p, прозрачные RGBA-плашки вне зоны лица, автоцензуру и обложки &lt; 2 МБ.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-num">Шаг 4 · Выпуск везде</span>
+          <h3>Турбо-рендер + 13 соцсетей</h3>
+          <p class="small muted">Локальный GPU или бесплатный Colab T4 с бэкапом чанков + авто-Shorts 9:16 + публикация в YouTube, Telegram (с HTML-магнитом), ВК, Дзен, Rutube и MAX.</p>
+        </article>
+      </div>
+
+      <div class="grid-2" style="margin-top:1.1rem">
+        <article class="card stack">
+          <h3 style="margin:0">Что нужно для работы (честно)</h3>
+          <ul class="small" style="margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:0.45rem">
+            <li><strong>Обычный ПК или ноутбук</strong> (Windows / macOS / Linux) с Node.js и FFmpeg — ставится в 1 клик через <code>INSTALL.bat</code>.</li>
+            <li><strong>Бесплатный Google Antigravity</strong> (или Claude Code / Cursor) — все 5 производственных скиллов и плейбук уже внутри.</li>
+            <li><strong>Бесплатный Google Colab T4</strong> (ноутбук в комплекте) или ваша видеокарта ПК для локального Турбо-рендера.</li>
+            <li><strong>Ваш API-ключ ИИ</strong> (Gemini / DeepSeek / OpenAI) — вы не переплачиваете за чужие подписки SaaS.</li>
+          </ul>
+        </article>
+        <article class="card stack">
+          <h3 style="margin:0">Сколько экономит каждый месяц</h3>
+          <table class="compare-table">
+            <thead>
+              <tr><th>Инструмент / задача</th><th>Обычная цена</th><th>В Фабрике</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>VidIQ Pro/Boost (Outliers + VPH)</td><td>$19–$49 / мес</td><td><span class="pill green">Встроено (0 ₽)</span></td></tr>
+              <tr><td>Автосубтитры и авторезка пауз</td><td>$15–$30 / мес</td><td><span class="pill green">Локально (0 ₽)</span></td></tr>
+              <tr><td>Сервисы мультипостинга</td><td>$15–$25 / мес</td><td><span class="pill green">13 площадок (0 ₽)</span></td></tr>
+              <tr><td>Монтажёр на 1 выпуск</td><td>1 500–5 000 ₽</td><td><span class="pill green">12–45 мин на авто</span></td></tr>
+            </tbody>
+          </table>
+        </article>
+      </div>
+
+      <!-- 5 ГЛАВНЫХ ВОПРОСОВ (FAQ) -->
+      <section class="accordion section" style="margin-top:2rem" aria-labelledby="faq-heading">
+        <h2 id="faq-heading" style="margin:0 0 0.35rem;font-size:1.35rem">Ответы на 5 главных вопросов</h2>
+        <details>
+          <summary>Нужно ли уметь программировать, чтобы запустить фабрику?</summary>
+          <div class="faq-body">Нет. Вы распаковываете архив, запускаете <code>INSTALL.bat</code> и <code>START_STUDIO.bat</code>, и всё настраиваете в браузере (имя канала, цвет, ключи). А для сборки ролика достаточно скопировать одну готовую фразу из шпаргалки в чат Antigravity.</div>
+        </details>
+        <details>
+          <summary>Подойдёт ли слабый ноутбук без дорогой видеокарты?</summary>
+          <div class="faq-body">Да. В комплекте идёт обновлённый ноутбук <code>Colab_Video_Factory.ipynb</code> для бесплатной Tesla T4 GPU от Google с автосохранением каждого готового чанка на ваш Google Диск (прогресс не пропадёт при обрыве вкладки). Если видеокарта на ПК есть — сработает локальный Турбо-режим.</div>
+        </details>
+        <details>
+          <summary>Зачем мне платить $5 (490 ₽), если можно собирать скрипты самому?</summary>
+          <div class="faq-body">Вы покупаете не разрозненные промпты, а полностью отлаженную студию: Studio OS, 5 параметрических генераторов графики, автоподхват бренда, защиту зоны лица, Radar-AI 2.0, интеграцию с VidIQ, автонарезку Shorts 9:16 и автопостер на 13 площадок — всё проверено автотестами и готово к запуску сегодня вечером.</div>
+        </details>
+        <details>
+          <summary>Как работает выдача файла после оплаты?</summary>
+          <div class="faq-body">После оплаты по СБП или карте вы мгновенно получаете доступ к чистому релизному архиву (~12 МБ) и 5-минутной инструкции быстрого старта. Все настройки и ключи хранятся локально только у вас на компьютере.</div>
+        </details>
+        <details>
+          <summary>Есть ли ограничения по нишам или языкам?</summary>
+          <div class="faq-body">Никаких ограничений: в мастере Паспорта Канала вы задаёте свою нишу, тон общения, цвета и ссылки, а в Radar-AI 2.0 уже вшиты 10 готовых баз каналов (ИИ, IT, WB/Ozon, финансы, авто, ремонт, психология, здоровье, гаджеты, образование) для RU и EN.</div>
+        </details>
+      </section>
+
+      <!-- ФИНАЛЬНЫЙ CTA ЗА $5 -->
+      <div class="cta-box">
+        <span class="pill accent">Разовая покупка · Без подписок и ежемесячных списаний</span>
+        <h2>Забрать полную Видеофабрику v1.0 + инструкцию быстрого старта</h2>
+        <p class="muted" style="max-width:620px;margin:0.4rem auto 1.25rem">Архив ~12 МБ + 5 скиллов для Antigravity + Studio OS + Radar-AI 2.0 + 5 конструкторов графики + Colab T4 + мультипостинг 13.</p>
+        <div class="row" style="justify-content:center;gap:0.75rem">
+          <a class="btn primary xl" id="cta-tribute" href="#cta-tribute" target="_blank" rel="noopener">🚀 Забрать полную Видеофабрику за $5 (490 ₽ по СБП / карте)</a>
+        </div>
+        <div class="row" style="justify-content:center;gap:0.55rem;margin-top:0.85rem">
+          <a class="btn sm" id="cta-boosty" href="#cta-boosty" target="_blank" rel="noopener">Оплата через Boosty (490 ₽)</a>
+          <a class="btn sm" id="cta-gumroad" href="#cta-gumroad" target="_blank" rel="noopener">Зарубежные карты / Gumroad ($5)</a>
+          <a class="btn sm cyan" id="cta-tg" href="#cta-tg" target="_blank" rel="noopener">📲 Вопросы в Telegram</a>
+        </div>
+      </div>
+
+      <!-- РЕКВИЗИТЫ, ДОСТАВКА И ОФЕРТА (ДЛЯ ЮKASSA И ПОКУПАТЕЛЕЙ) -->
+      <footer id="requisites" class="section" style="margin-top:2.2rem;padding-top:1.5rem;border-top:1px solid var(--border);font-size:0.9rem;color:var(--muted)">
+        <div class="grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.1rem;margin-bottom:1rem">
+          <div class="card" style="padding:1rem 1.15rem">
+            <strong style="color:var(--text);display:block;margin-bottom:0.35rem">Реквизиты и контакты</strong>
+            <div>Плательщик НПД (самозанятый):<br><strong style="color:var(--text)">Горбачёв Дмитрий Сергеевич</strong></div>
+            <div>ИНН: <strong style="color:var(--text)">301101436280</strong></div>
+            <div>Email: <a href="mailto:gorbachevdmitr@gmail.com" style="color:var(--cyan)">gorbachevdmitr@gmail.com</a></div>
+            <div>Telegram: <a href="https://t.me/trucktoai" target="_blank" rel="noopener" style="color:var(--cyan)">@trucktoai</a></div>
+          </div>
+          <div class="card" style="padding:1rem 1.15rem">
+            <strong style="color:var(--text);display:block;margin-bottom:0.35rem">Способ получения заказа</strong>
+            <div>Цифровой товар (электронный архив <code>Universal-Video-Factory-v1.0.zip</code>, документация и видеоинструкция).</div>
+            <div style="margin-top:0.4rem">Выдача: <strong style="color:var(--text)">мгновенно после оплаты</strong> (переход в закрытый Telegram-канал со сборкой и обновлениями, либо отправка ссылки на email). Доставка физическими службами не требуется.</div>
+          </div>
+        </div>
+        <details class="card" style="padding:0.9rem 1.15rem">
+          <summary style="cursor:pointer;font-weight:700;color:var(--text)">Публичная оферта и пользовательское соглашение</summary>
+          <div style="margin-top:0.75rem;line-height:1.55">
+            <p style="margin:0 0 0.5rem"><strong>1. Общие положения.</strong> Настоящий документ является официальным предложением (публичной офертой) самозанятого Горбачёва Дмитрия Сергеевича (ИНН 301101436280, далее — «Исполнитель») любому физическому лицу («Покупателю») приобрести цифровой продукт «Универсальная Видеофабрика v1.0».</p>
+            <p style="margin:0 0 0.5rem"><strong>2. Предмет и стоимость.</strong> Исполнитель предоставляет Покупателю доступ к цифровому продукту (архив со скриптами автоматизации видеомонтажа, веб-панелью Studio OS и инструкциями) стоимостью <strong>490 ₽</strong> (разовый платёж, без скрытых подписок).</p>
+            <p style="margin:0 0 0.5rem"><strong>3. Порядок оплаты и выдачи.</strong> Оплата производится через платёжный сервис (ЮKassa / СБП / банковская карта). Сразу после подтверждения оплаты Покупатель получает доступ к закрытому Telegram-каналу с архивом и инструкцией. Обязательства Исполнителя считаются исполненными с момента предоставления доступа к файлам.</p>
+            <p style="margin:0"><strong>4. Поддержка и возврат.</strong> По всем техническим вопросам, восстановлению доступа или возврату средств в случае технической неработоспособности до активации обращайтесь на <a href="mailto:gorbachevdmitr@gmail.com" style="color:var(--cyan)">gorbachevdmitr@gmail.com</a> или в Telegram <a href="https://t.me/trucktoai" target="_blank" rel="noopener" style="color:var(--cyan)">@trucktoai</a>.</p>
+          </div>
+        </details>
+      </footer>
+    </section>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // Настройка ссылок витрины (заполните своими URL перед публикацией на GitHub Pages / Cloudflare Pages)
+      const LANDING_CONFIG = {
+        brandName: 'Видеофабрика в Antigravity',
+        priceRub: '490 ₽',
+        priceUsd: '$5',
+        tributeUrl: 'https://t.me/tribute',
+        boostyUrl: 'https://boosty.to',
+        gumroadUrl: 'https://gumroad.com',
+        telegramUrl: 'https://t.me',
+      };
+
+      const $ = (id) => document.getElementById(id);
+      if ($('hdr-brand')) $('hdr-brand').textContent = LANDING_CONFIG.brandName;
+      if ($('cta-tribute')) $('cta-tribute').href = LANDING_CONFIG.tributeUrl;
+      if ($('cta-boosty')) $('cta-boosty').href = LANDING_CONFIG.boostyUrl;
+      if ($('cta-gumroad')) $('cta-gumroad').href = LANDING_CONFIG.gumroadUrl;
+      if ($('cta-tg')) $('cta-tg').href = LANDING_CONFIG.telegramUrl;
+
+      // Theme toggle
+      $('btn-theme-toggle')?.addEventListener('click', () => {
+        const root = document.documentElement;
+        const cur = root.getAttribute('data-theme');
+        root.setAttribute('data-theme', cur === 'light' ? 'dark' : 'light');
+      });
+
+      // Accessible Tabs + hidden="until-found" + beforematch sync
+      const tabs = [...document.querySelectorAll('#free-tablist [role="tab"]')];
+      const panels = [...document.querySelectorAll('[role="tabpanel"]')];
+
+      function activateTab(tab, moveFocus = false) {
+        tabs.forEach((t) => {
+          const sel = t === tab;
+          t.setAttribute('aria-selected', String(sel));
+          t.toggleAttribute('focusgroupstart', sel);
+        });
+        panels.forEach((p) => {
+          const match = p.getAttribute('aria-labelledby') === tab.id;
+          if (match) {
+            p.removeAttribute('hidden');
+            p.setAttribute('tabindex', '0');
+          } else {
+            p.setAttribute('hidden', 'until-found');
+            p.removeAttribute('tabindex');
+          }
+        });
+        tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        if (moveFocus) tab.focus();
+      }
+
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => activateTab(tab));
+        tab.addEventListener('keydown', (e) => {
+          let next = null;
+          if (e.key === 'ArrowRight') next = tabs[(idx + 1) % tabs.length];
+          else if (e.key === 'ArrowLeft') next = tabs[(idx - 1 + tabs.length) % tabs.length];
+          else if (e.key === 'Home') next = tabs[0];
+          else if (e.key === 'End') next = tabs[tabs.length - 1];
+          if (next) {
+            e.preventDefault();
+            activateTab(next, true);
+          }
+        });
+      });
+
+      panels.forEach((p) => {
+        p.addEventListener('beforematch', () => {
+          const owner = tabs.find((t) => t.id === p.getAttribute('aria-labelledby'));
+          if (owner) activateTab(owner);
+        });
+      });
+
+      // Tab 1: Invisible AI Watermark Cleaner
+      const HIDDEN_RE = /[\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF\u00AD]/g;
+      function runCleaner(copyToClipboard = false) {
+        const raw = $('clean-in').value;
+        const hiddenCount = (raw.match(HIDDEN_RE) || []).length;
+        const nbspCount = (raw.match(/\u00A0/g) || []).length;
+        const clean = raw
+          .replace(HIDDEN_RE, '')
+          .replace(/\u00A0/g, ' ')
+          .replace(/[ \t]{2,}/g, ' ')
+          .trim();
+        $('clean-out').value = clean;
+        $('clean-stats').textContent = `Найдено и удалено скрытых меток: ${hiddenCount + nbspCount} (невидимых: ${hiddenCount}, NBSP: ${nbspCount})`;
+        if (copyToClipboard && clean) {
+          navigator.clipboard?.writeText(clean).catch(() => {});
+          $('btn-clean-run').textContent = '✅ Очищено и скопировано!';
+          setTimeout(() => { $('btn-clean-run').textContent = '🧹 Очистить и скопировать'; }, 1800);
+        }
+      }
+      $('clean-in')?.addEventListener('input', () => runCleaner(false));
+      $('btn-clean-run')?.addEventListener('click', () => runCleaner(true));
+      $('btn-demo-dirty')?.addEventListener('click', () => {
+        $('clean-in').value =
+          'Готовый\u200B текст\u200C после\u2060 нейросети\uFEFF с\u00A0невидимыми\u00AD метками\u200B и двойными  пробелами.';
+        runCleaner(false);
+      });
+
+      // Tab 2: Cover Safe-Zone Checker (16:9 and 9:16)
+      const canvas = $('cov-canvas');
+      const ctx = canvas.getContext('2d');
+      let currentRatio = '16:9';
+      let loadedImage = null;
+
+      function drawDemoCover(ratio) {
+        const w = ratio === '9:16' ? 1080 : 1280;
+        const h = ratio === '9:16' ? 1920 : 720;
+        canvas.width = w;
+        canvas.height = h;
+        const g = ctx.createLinearGradient(0, 0, w, h);
+        g.addColorStop(0, '#0b1018');
+        g.addColorStop(0.55, '#131d31');
+        g.addColorStop(1, '#1e1210');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.fillStyle = 'rgba(249, 115, 22, 0.25)';
+        ctx.beginPath();
+        ctx.arc(w * 0.8, h * 0.4, w * 0.25, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#f4f6fb';
+        ctx.font = `900 ${ratio === '9:16' ? 86 : 74}px system-ui, sans-serif`;
+        ctx.fillText('ЗАГОЛОВОК', w * 0.06, h * (ratio === '9:16' ? 0.34 : 0.42));
+        ctx.fillStyle = '#22d3ee';
+        ctx.fillText('НА ОБЛОЖКЕ', w * 0.06, h * (ratio === '9:16' ? 0.41 : 0.56));
+      }
+
+      function redrawCover() {
+        const w = currentRatio === '9:16' ? 1080 : 1280;
+        const h = currentRatio === '9:16' ? 1920 : 720;
+        if (!loadedImage) {
+          drawDemoCover(currentRatio);
+          return;
+        }
+        canvas.width = w;
+        canvas.height = h;
+        ctx.fillStyle = '#05070c';
+        ctx.fillRect(0, 0, w, h);
+        const scale = Math.max(w / loadedImage.width, h / loadedImage.height);
+        const dw = loadedImage.width * scale;
+        const dh = loadedImage.height * scale;
+        ctx.drawImage(loadedImage, (w - dw) / 2, (h - dh) / 2, dw, dh);
+      }
+
+      function setRatio(ratio) {
+        currentRatio = ratio;
+        const isVert = ratio === '9:16';
+        $('cover-stage').classList.toggle('is-vertical', isVert);
+        $('zone-overlay-16').hidden = isVert;
+        $('zone-overlay-9').hidden = !isVert;
+        $('btn-ratio-16').classList.toggle('cyan', !isVert);
+        $('btn-ratio-16').setAttribute('aria-pressed', String(!isVert));
+        $('btn-ratio-9').classList.toggle('cyan', isVert);
+        $('btn-ratio-9').setAttribute('aria-pressed', String(isVert));
+        redrawCover();
+      }
+      $('btn-ratio-16')?.addEventListener('click', () => setRatio('16:9'));
+      $('btn-ratio-9')?.addEventListener('click', () => setRatio('9:16'));
+      $('btn-cov-demo')?.addEventListener('click', () => { loadedImage = null; redrawCover(); });
+      $('cov-file')?.addEventListener('change', (e) => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        const img = new Image();
+        img.onload = () => { loadedImage = img; redrawCover(); };
+        img.src = URL.createObjectURL(f);
+      });
+      drawDemoCover('16:9');
+
+      // Tab 3: 3 High-CTR Hooks + Speech Cleanup Prompt
+      const SYSTEM_CLEANUP_PROMPT = [
+        'Отредактируй мой черновой текст для суфлёра YouTube-ролика:',
+        '1. Убери воду, вводные клише («в современном мире», «давайте погрузимся») и канцелярит.',
+        '2. Разбей на живые разговорные фразы по 6–13 слов и расставь метки [пауза].',
+        '3. Первые 15 секунд перепиши как жёсткий хук: сразу результат, цифра или боль зрителя.',
+        '4. Сохрани мой естественный стиль речи без пафоса и инфоцыганщины.',
+      ].join('\n');
+
+      function renderHooks() {
+        const topic = ($('hk-topic')?.value || 'монтаж видео без рутины').trim();
+        const pain = ($('hk-pain')?.value || 'теряют 8 часов после съёмки').trim();
+        const hooks = [
+          {
+            tag: 'Вариант 1 · Конфликт и цифра',
+            text: `Если вы до сих пор ${pain}, вы делаете лишнюю работу. Вот как я закрываю задачу «${topic}» за один вечер без переплат.`,
+          },
+          {
+            tag: 'Вариант 2 · Результат в первые 8 секунд',
+            text: `Вот готовый результат за 12 минут. Сегодня покажу по шагам, как настроить «${topic}» с нуля — даже если вы никогда не монтировали.`,
+          },
+          {
+            tag: 'Вариант 3 · Анти-ошибка',
+            text: `Главная ошибка при запуске «${topic}», из-за которой 9 из 10 авторов бросают канал на третьем ролике — и как её обойти в 2 клика.`,
+          },
+        ];
+        $('hk-results').innerHTML = hooks
+          .map(
+            (h) => `
+          <div class="hook-card">
+            <strong>${h.tag}</strong>
+            <div>${h.text.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))}</div>
+          </div>`,
+          )
+          .join('');
+      }
+      $('btn-gen-hooks')?.addEventListener('click', renderHooks);
+      $('btn-copy-prompt')?.addEventListener('click', () => {
+        navigator.clipboard?.writeText(SYSTEM_CLEANUP_PROMPT).catch(() => {});
+        $('btn-copy-prompt').textContent = '✅ Промпт скопирован!';
+        setTimeout(() => { $('btn-copy-prompt').textContent = '📋 Скопировать системный промпт очистки речи'; }, 1800);
+      });
+      renderHooks();
+    })();
+  </script>
+</body>
+</html>
