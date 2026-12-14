@@ -438,12 +438,11 @@
         <h2>Забрать полную Видеофабрику v1.0 + инструкцию быстрого старта</h2>
         <p class="muted" style="max-width:620px;margin:0.4rem auto 1.25rem">Архив ~12 МБ + 5 скиллов для Antigravity + Studio OS + Radar-AI 2.0 + 5 конструкторов графики + Colab T4 + мультипостинг 13.</p>
         <div class="row" style="justify-content:center;gap:0.75rem">
-          <a class="btn primary xl" id="cta-tribute" href="#cta-tribute" target="_blank" rel="noopener">🚀 Забрать полную Видеофабрику за $5 (490 ₽ по СБП / карте)</a>
+          <a class="btn primary xl" id="cta-buy" href="mailto:gorbachevdmitr@gmail.com?subject=%D0%97%D0%B0%D0%BA%D0%B0%D0%B7%20%D0%92%D0%B8%D0%B4%D0%B5%D0%BE%D1%84%D0%B0%D0%B1%D1%80%D0%B8%D0%BA%D0%B8%20%D0%B7%D0%B0%20490%20%E2%82%BD&amp;body=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C%20%D0%92%D0%B8%D0%B4%D0%B5%D0%BE%D1%84%D0%B0%D0%B1%D1%80%D0%B8%D0%BA%D1%83%20v1.0%20%D0%B7%D0%B0%20490%20%E2%82%BD.%20%D0%9F%D1%80%D0%B8%D1%88%D0%BB%D0%B8%D1%82%D0%B5%2C%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D1%83%D0%B9%D1%81%D1%82%D0%B0%2C%20%D1%81%D1%81%D1%8B%D0%BB%D0%BA%D1%83%20%D0%BD%D0%B0%20%D0%BE%D0%BF%D0%BB%D0%B0%D1%82%D1%83%20%D0%BF%D0%BE%20%D0%A1%D0%91%D0%9F%20%D0%B8%D0%BB%D0%B8%20%D0%BA%D0%B0%D1%80%D1%82%D0%BE%D0%B9.">🚀 Забрать полную Видеофабрику за $5 (490 ₽ по СБП / карте)</a>
         </div>
+        <p class="small muted" id="cta-note" style="max-width:560px;margin:0.75rem auto 0">Оплата по СБП или картой: письмо открывается с готовой заявкой — пришлю ссылку на оплату и доступ сразу после неё.</p>
         <div class="row" style="justify-content:center;gap:0.55rem;margin-top:0.85rem">
-          <a class="btn sm" id="cta-boosty" href="#cta-boosty" target="_blank" rel="noopener">Оплата через Boosty (490 ₽)</a>
-          <a class="btn sm" id="cta-gumroad" href="#cta-gumroad" target="_blank" rel="noopener">Зарубежные карты / Gumroad ($5)</a>
-          <a class="btn sm cyan" id="cta-tg" href="#cta-tg" target="_blank" rel="noopener">📲 Вопросы в Telegram</a>
+          <a class="btn sm cyan" id="cta-tg" href="https://t.me/trucktoai" target="_blank" rel="noopener">📲 Вопросы в Telegram</a>
         </div>
       </div>
 
@@ -480,22 +479,46 @@
     (() => {
       'use strict';
 
-      // Настройка ссылок витрины (заполните своими URL перед публикацией на GitHub Pages / Cloudflare Pages)
+      // Настройка витрины.
+      // paymentUrl — ссылка на оплату из бота @tribute (https://t.me/tribute/app?startapp=...).
+      // Пока она пустая, кнопка покупки ведёт на почту с готовой заявкой, а не на заглушку.
       const LANDING_CONFIG = {
         brandName: 'Видеофабрика в Antigravity',
         priceRub: '490 ₽',
         priceUsd: '$5',
-        tributeUrl: 'https://t.me/tribute',
-        boostyUrl: 'https://boosty.to',
-        gumroadUrl: 'https://gumroad.com',
-        telegramUrl: 'https://t.me',
+        paymentUrl: '',
+        telegramUrl: 'https://t.me/trucktoai',
+        email: 'gorbachevdmitr@gmail.com',
+        emailSubject: 'Заказ Видеофабрики за 490 ₽',
+        emailBody:
+          'Здравствуйте! Хочу купить Видеофабрику v1.0 за 490 ₽. Пришлите, пожалуйста, ссылку на оплату по СБП или картой.',
       };
 
       const $ = (id) => document.getElementById(id);
+
+      // Заглушки прошлой версии. Такой адрес не должен попадать в кнопку покупки.
+      const DEAD_HOSTS = ['tribute.to', 'boosty.to', 'gumroad.com'];
+      function isRealPaymentUrl(raw) {
+        if (!raw) return false;
+        try {
+          const url = new URL(raw);
+          if (url.protocol !== 'https:') return false;
+          if (DEAD_HOSTS.includes(url.hostname)) return false;
+          // t.me/tribute и t.me/trucktoai — бот и канал, а не страница оплаты товара.
+          if (url.hostname === 't.me' && /^\/(tribute|trucktoai)\/?$/.test(url.pathname)) return false;
+          return true;
+        } catch {
+          return false;
+        }
+      }
+
+      const EMAIL_FALLBACK =
+        `mailto:${LANDING_CONFIG.email}` +
+        `?subject=${encodeURIComponent(LANDING_CONFIG.emailSubject)}` +
+        `&body=${encodeURIComponent(LANDING_CONFIG.emailBody)}`;
+
       if ($('hdr-brand')) $('hdr-brand').textContent = LANDING_CONFIG.brandName;
-      if ($('cta-tribute')) $('cta-tribute').href = LANDING_CONFIG.tributeUrl;
-      if ($('cta-boosty')) $('cta-boosty').href = LANDING_CONFIG.boostyUrl;
-      if ($('cta-gumroad')) $('cta-gumroad').href = LANDING_CONFIG.gumroadUrl;
+      if ($('cta-buy')) $('cta-buy').href = isRealPaymentUrl(LANDING_CONFIG.paymentUrl) ? LANDING_CONFIG.paymentUrl : EMAIL_FALLBACK;
       if ($('cta-tg')) $('cta-tg').href = LANDING_CONFIG.telegramUrl;
 
       // Theme toggle
